@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasTable('employees')) {
+            return;
+        }
+
         Schema::create('employees', function (Blueprint $table) {
             $table->id();
             $table->string('full_name');
@@ -31,6 +35,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('employees');
+        // This migration may adopt an existing production table; preserve its data.
     }
 };

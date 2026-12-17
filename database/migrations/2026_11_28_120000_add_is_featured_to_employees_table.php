@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::hasColumn('employees', 'is_featured')) {
+            return;
+        }
+
         Schema::table('employees', function (Blueprint $table) {
             $table->boolean('is_featured')->default(false)->after('is_visible');
         });
@@ -15,8 +19,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('employees', function (Blueprint $table) {
-            $table->dropColumn('is_featured');
-        });
+        // Preserve a column that may have existed before Laravel tracked this migration.
     }
 };

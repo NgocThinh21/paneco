@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::hasColumn('banners', 'badge_icon')) {
+            return;
+        }
+
         Schema::table('banners', function (Blueprint $table) {
             $table->string('badge_icon', 80)->nullable()->after('badge_text');
         });
@@ -15,8 +19,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('banners', function (Blueprint $table) {
-            $table->dropColumn('badge_icon');
-        });
+        // Preserve a column that may have existed before Laravel tracked this migration.
     }
 };
