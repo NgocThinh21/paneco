@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.simple-admin')
 
 @section('title', 'Quản lý Icon nổi bật trên Banner')
 

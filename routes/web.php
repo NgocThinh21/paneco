@@ -14,7 +14,12 @@ use Illuminate\Support\Facades\Route;
 
 // Trang chủ
 Route::get('/', [HomeController::class, 'index']);
-Route::get('/doi-ngu', [HomeController::class, 'team'])->name('team');
+Route::get('/gioi-thieu', [HomeController::class, 'about'])->name('about');
+Route::get('/linh-vuc-hoat-dong', [HomeController::class, 'services'])->name('services');
+Route::get('/du-an', [HomeController::class, 'projects'])->name('projects');
+Route::get('/nhan-su', [HomeController::class, 'team'])->name('team');
+Route::get('/doi-ngu', [HomeController::class, 'team']);
+Route::get('/lien-he', [HomeController::class, 'contact'])->name('contact');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -36,7 +41,6 @@ Route::post('/contact', [PublicContactController::class, 'store'])
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('info', [CompanyInfoController::class, 'index'])->name('info.index');
     Route::put('info', [CompanyInfoController::class, 'update'])->name('info.update');
-    Route::patch('employees/{employee}/featured', [EmployeeController::class, 'updateFeatured'])->name('employees.featured');
     Route::resource('employees', EmployeeController::class)->except(['show']);
     Route::resource('banners', BannerController::class)->only(['index', 'store', 'edit', 'update', 'destroy']);
     Route::resource('hero-highlights', HeroHighlightController::class)->only(['index', 'store', 'edit', 'update', 'destroy']);

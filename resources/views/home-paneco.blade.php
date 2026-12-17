@@ -1,97 +1,138 @@
+@php($hero = $banners->first())
+@php($heroImage = $hero?->image ? asset('storage/'.$hero->image) : asset('storage/banners/paneco-building.jpg'))
+@php($companyName = $info?->name_vi ?: 'Công ty TNHH PANECO Việt Nam')
 <!doctype html>
 <html lang="vi">
 <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ $info?->slogan ?: 'Website giới thiệu Paneco' }}">
-    <title>{{ $info?->name_vi ?: 'Paneco' }} | {{ $info?->slogan ?: 'Triển khai bản vẽ kỹ thuật' }}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ $info?->slogan ?: 'Triển khai bản vẽ kết cấu thép, kiểm tra kỹ thuật và hoàn thiện hồ sơ công trình.' }}">
+    <title>{{ $companyName }} | Paneco Việt Nam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
-        :root{--navy:#0a2540;--blue:#1b365d;--amber:#f59e0b;--paper:#f5f7fa;--ink:#1e293b;--muted:#64748b}*{scroll-margin-top:85px}body{font-family:Roboto,sans-serif;color:var(--ink);overflow-x:hidden}h1,h2,h3,.navbar-brand{font-family:Montserrat,sans-serif}.navbar{background:#fff;box-shadow:0 2px 15px #0a254012}.navbar-brand{font-weight:800;color:var(--navy);letter-spacing:.04em}.navbar-brand img{max-height:46px;max-width:160px;object-fit:contain}.nav-link{color:var(--navy);font-weight:600}.nav-cta{background:var(--navy);color:#fff!important;border-radius:6px}.hero{position:relative;isolation:isolate;min-height:520px;display:flex;align-items:center;color:#fff;background:linear-gradient(110deg,#0a2540f2,#1b365dcf),url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80') center/cover;padding:100px 0}.hero h1{max-width:850px;font-size:clamp(2.2rem,5vw,4.4rem);font-weight:800;line-height:1.14}.eyebrow{color:var(--amber);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}.hero .lead{max-width:700px;color:#dbe5ec}.button-amber{display:inline-block;border:0;border-radius:6px;background:var(--amber);padding:13px 22px;color:var(--navy);text-decoration:none;font-weight:800}.button-outline{display:inline-block;border:1px solid #ffffff99;border-radius:6px;padding:12px 20px;color:#fff;text-decoration:none;font-weight:700}.section{padding:76px 0}.section-muted{background:var(--paper)}.section-title{font-weight:800;color:var(--navy)}.section-lead{color:var(--muted);max-width:740px}.demo-note{display:inline-block;background:#fff7e6;border:1px solid #f4d18d;border-radius:30px;padding:5px 11px;color:#845500;font-size:.74rem;font-weight:700}.tile,.person-card,.content-card{height:100%;background:#fff;border:1px solid #e3e9ef;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px #0a25400b}.tile{padding:24px}.tile-icon{font-size:1.7rem;color:var(--amber)}.project-card img,.content-card img{width:100%;height:210px;object-fit:cover}.card-copy{padding:20px}.person-photo,.person-avatar{width:100%;aspect-ratio:4/3;object-fit:cover;background:#e5edf2}.person-avatar{display:grid;place-items:center;color:var(--blue);font-size:2.1rem;font-weight:800}.team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.chip{display:inline-flex;padding:9px 14px;margin:4px;border:1px solid #dbe3e8;border-radius:5px;background:white;font-weight:600}.contact-band{background:var(--navy);color:#fff}.contact-band .section-title{color:#fff}.contact-value a{color:#fff;text-decoration:none;overflow-wrap:anywhere}footer{background:#071a2d;color:#dbe5ec;padding:28px 0}footer a{color:#fff}@media(max-width:991px){.team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){.hero{min-height:430px;padding:75px 0}.section{padding:56px 0}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card-copy,.tile{padding:14px}}
+        :root{--navy:#293e70;--navy-dark:#1f315c;--blue:#1559b7;--paper:#f5f7fa;--ink:#233248;--muted:#61718a;--line:#dfe5ed;--amber:#f3a51b}
+        *{scroll-margin-top:86px}body{font-family:'Be Vietnam Pro',sans-serif;color:var(--ink);background:#fff}a{color:var(--blue)}.topline{height:7px;background:var(--navy)}
+        .site-nav{background:#fff}.brand{display:flex;align-items:center;gap:10px;color:var(--navy-dark);font-size:1.35rem;font-weight:800;letter-spacing:.02em;text-decoration:none}.brand-mark{display:grid;place-items:center;width:48px;height:48px;border:2px solid var(--navy);border-radius:50%;font-size:1.45rem}.brand-logo{max-width:200px;max-height:54px;object-fit:contain}.nav-link{color:#354762;font-size:.92rem;font-weight:600}.nav-link:hover,.nav-link:focus{color:var(--blue)}
+        .hero{min-height:475px;display:flex;align-items:center;background-color:#d9e5f1;background-image:linear-gradient(90deg,rgba(17,37,73,.8),rgba(24,49,91,.2)),url('{{ $heroImage }}');background-position:center;background-size:cover;color:#fff}.hero-copy{max-width:760px;padding:70px 0}.eyebrow{color:var(--amber);font-size:.77rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero h1{max-width:680px;margin:12px 0;font-size:clamp(2.1rem,5vw,4rem);font-weight:800;line-height:1.14}.hero p{max-width:680px;color:#eef3fa;line-height:1.75}.btn-main{border:0;border-radius:6px;background:var(--amber);color:#182a50;font-weight:700;padding:12px 20px}.btn-main:hover{background:#ffc247;color:#182a50}.btn-ghost{border:1px solid #fff9;border-radius:6px;color:#fff;font-weight:600;padding:11px 18px}.btn-ghost:hover{background:#fff;color:var(--navy)}
+        .section{padding:72px 0}.section-soft{background:var(--paper)}.section-title{color:var(--navy-dark);font-weight:800}.section-subtitle{max-width:720px;color:var(--muted);line-height:1.7}.panel,.service-card,.value-card{height:100%;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(31,49,92,.05)}.panel{padding:26px}.fact{padding:15px 16px;border:1px solid var(--line);border-radius:9px;background:#fff}.fact small{display:block;color:var(--muted)}.fact strong{color:var(--navy-dark)}.service-card{padding:24px}.service-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#edf3fb;color:var(--blue);font-size:1.25rem}.service-card h3{margin-top:16px;color:var(--navy-dark);font-size:1.08rem;font-weight:700}.service-card p{margin-bottom:0;color:var(--muted);font-size:.94rem;line-height:1.65}
+        .project-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 18px;border:1px solid var(--line);border-radius:9px;background:#fff}.project-row h3{margin:0;color:var(--navy-dark);font-size:.98rem;font-weight:700}.project-meta{color:var(--muted);font-size:.84rem;white-space:nowrap}.project-scale{color:var(--blue);font-weight:700}.software-chip{display:inline-flex;align-items:center;gap:7px;margin:4px;padding:9px 13px;border:1px solid var(--line);border-radius:30px;background:#fff;color:#344762;font-size:.88rem}.value-card{padding:20px}.value-card h3{font-size:1rem;font-weight:700;color:var(--navy-dark)}.value-card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.6}
+        .people-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.person{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:9px;background:#fff}.person-initial{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:50%;background:#e9eff8;color:var(--navy);font-weight:800}.person-photo{width:62px;height:82px;flex:0 0 62px;border-radius:7px;object-fit:cover;object-position:center top}.person h3{margin:0;color:var(--navy-dark);font-size:.92rem;font-weight:700}.person p{margin:3px 0 0;color:var(--muted);font-size:.8rem}
+        .contact-card{height:100%;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}.contact-info{padding:25px}.contact-line{display:flex;gap:13px;margin:14px 0;color:var(--navy-dark)}.contact-line i{color:var(--blue)}.map-frame{width:100%;height:100%;min-height:410px;border:0;display:block}footer{padding:24px 0;background:var(--navy-dark);color:#e5ebf4}footer a{color:#fff}
+        .about-section{background:#fff}.about-shell{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 18px 48px rgba(31,49,92,.09)}.about-copy{padding:clamp(28px,5vw,60px)}.about-copy .section-title{font-size:clamp(1.8rem,3vw,2.55rem);line-height:1.2}.about-lead{margin:0;color:#344762;font-size:1.08rem;font-weight:600;line-height:1.75}.about-support{margin:16px 0 0;color:var(--muted);line-height:1.8}.about-greeting{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}.about-greeting summary{color:var(--blue);font-weight:700;cursor:pointer;list-style:none}.about-greeting summary::-webkit-details-marker{display:none}.about-greeting p{margin:14px 0 0;color:var(--muted);line-height:1.85;white-space:pre-line}.about-principles{position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(145deg,var(--navy),var(--navy-dark));color:#fff;padding:clamp(28px,4vw,48px)}.about-watermark{position:absolute;right:-15px;top:-85px;color:rgba(255,255,255,.055);font-size:23rem;font-weight:800;line-height:1}.about-principles-content{position:relative;z-index:1;width:100%}.about-side-label{color:#ffc247;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.about-principles h3{margin:9px 0 21px;font-size:1.35rem;font-weight:700}.principle-row{display:flex;gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.16)}.principle-number{padding-top:2px;color:#ffc247;font-size:.78rem;font-weight:800;letter-spacing:.08em}.principle-row strong{display:block;font-size:1rem}.principle-row p{margin:4px 0 0;color:#d6deed;font-size:.86rem;line-height:1.6}.site-footer{padding:54px 0 20px;background:var(--navy-dark);color:#fff}.footer-brand{display:inline-flex;align-items:center;gap:10px;color:#fff;font-size:1.3rem;font-weight:800;text-decoration:none}.footer-brand .brand-mark{border-color:#dce5f4;color:#fff}.footer-copy{max-width:350px;color:#cbd5e1;line-height:1.7}.footer-phone{display:inline-block;margin-top:6px;color:#fff;font-weight:700;text-decoration:none}.site-footer .eyebrow{color:#ffc247}.footer-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:0}.footer-facts div{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14)}.footer-facts dt{color:#aebbd0;font-size:.78rem;font-weight:500}.footer-facts dd{margin:4px 0 0;color:#fff;font-size:.92rem;font-weight:600}.footer-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:34px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);color:#bdc8d9;font-size:.82rem}.footer-bottom a{color:#fff;text-decoration:none}        @media(max-width:991px){.hero{min-height:420px}.section{padding:58px 0}.about-shell{grid-template-columns:1fr}.about-principles{min-height:360px}.people-list{grid-template-columns:repeat(2,minmax(0,1fr))}.map-frame{min-height:330px}}
+        @media(max-width:575px){.hero{min-height:410px}.hero-copy{padding:55px 0}.section{padding:48px 0}.about-copy{padding:26px 22px}.about-principles{padding:28px 22px;min-height:0}.people-list{grid-template-columns:1fr}.project-row{align-items:flex-start;flex-direction:column;gap:6px}.footer-facts{grid-template-columns:1fr}.footer-bottom{flex-direction:column}.contact-info{padding:20px}}
     </style>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg sticky-top"><div class="container">
-    <a class="navbar-brand d-flex align-items-center gap-2" href="#home">@if($info?->logo)<img src="{{ asset('storage/'.$info->logo) }}" alt="{{ $info->name_vi }}">@else{{ $info?->name_vi ?: 'PANECO' }}@endif</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Mở menu"><span class="navbar-toggler-icon"></span></button>
-    <div class="collapse navbar-collapse" id="nav"><div class="navbar-nav ms-auto align-items-lg-center gap-lg-2"><a class="nav-link" href="#about">Giới thiệu</a><a class="nav-link" href="#services">Dịch vụ</a><a class="nav-link" href="#projects">Dự án</a><a class="nav-link" href="{{ route('team') }}">Đội ngũ</a>@if($gallery->isNotEmpty())<a class="nav-link" href="#gallery">Hình ảnh</a>@endif @if($news->isNotEmpty() || $recruitments->isNotEmpty())<a class="nav-link" href="#news">Tin tức</a>@endif<a class="nav-link nav-cta px-3" href="#contact">Liên hệ</a></div></div>
-</div></nav>
+<div class="topline"></div>
+<nav class="navbar navbar-expand-lg site-nav sticky-top border-bottom">
+    <div class="container py-2">
+        <a class="brand" href="#home">
+            @if($info?->logo)<img class="brand-logo" src="{{ asset('storage/'.$info->logo) }}" alt="{{ $companyName }}">@else<span class="brand-mark"><i class="bi bi-buildings"></i></span><span>PANECO</span>@endif
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-label="Mở menu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="main-nav"><div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <a class="nav-link" href="{{ route('about') }}">Giới thiệu</a><a class="nav-link" href="{{ route('services') }}">Lĩnh vực hoạt động</a><a class="nav-link" href="{{ route('projects') }}">Dự án</a><a class="nav-link" href="{{ route('team') }}">Nhân sự</a><a class="nav-link" href="{{ route('contact') }}">Liên hệ</a>
+        </div></div>
+    </div>
+</nav>
 <main>
-    @php($hero=$banners->first())
-    <section class="hero" id="home" @if($hero?->image) style="background-image:linear-gradient(110deg,#0a2540eb,#1b365dc9),url('{{ asset('storage/'.$hero->image) }}')" @endif><div class="container">
-        <div class="eyebrow mb-3">@if($hero?->badge_icon)<i class="{{ $hero->badge_icon }} me-2" aria-hidden="true"></i>@endif{{ $hero?->badge_text ?: 'Paneco · Việt Nam' }}</div><h1>{{ $hero?->title ?: ($info?->slogan ?: 'Triển khai bản vẽ kỹ thuật cho dự án Nhật Bản') }}</h1>
-        <p class="lead mt-3 mb-4">{{ $hero?->description ?: ($info?->greeting ?: 'Paneco hoạt động tại Việt Nam, tiếp nhận dự án từ Nhật Bản và triển khai bản vẽ Shop Drawing, bản vẽ chi tiết gia công theo tài liệu thiết kế đầu vào.') }}</p>
-        <a class="button-amber me-2" href="{{ $hero?->button1_link ?: '#services' }}">{{ $hero?->button1_text ?: 'Khám phá dịch vụ' }}</a><a class="button-outline" href="{{ $hero?->button2_link ?: '#contact' }}">{{ $hero?->button2_text ?: 'Liên hệ Paneco' }}</a>
-        @unless($hero)
-        <!-- <div class="mt-4">
-            <span class="demo-note">
-                <i class="bi bi-pencil-square"></i>
-                 Nội dung mẫu — cập nhật trong Admin
-                </span></div> -->
-                @endunless
-    </div></section>
-    @if($heroHighlights->isNotEmpty())<section class="py-4 section-muted"><div class="container"><div class="row g-3">@foreach($heroHighlights as $item)<div class="col-sm-6 col-lg-3"><div class="tile"><i class="bi {{ $item->icon }} tile-icon"></i><h3 class="h6 fw-bold mt-3">{{ $item->title }}</h3><p class="small text-secondary mb-0">{{ $item->subtitle }}</p></div></div>@endforeach</div></div></section>@endif
-    <section class="section" id="about">
-        <div class="container"><div class="row align-items-center g-5">
-            <div class="col-lg-6"><div class="eyebrow">Về Paneco</div>
-            <h2 class="section-title mt-2">{{ $info?->name_vi ?: 'Đồng hành triển khai bản vẽ kỹ thuật' }}</h2>
-            <p class="section-lead">{{ $info?->mission ?: 'Paneco tại Việt Nam phối hợp triển khai bản vẽ Shop Drawing và bản vẽ chi tiết gia công dựa trên tài liệu thiết kế của dự án Nhật Bản.' }}</p>@if($info?->vision)<h3 class="h5 mt-4">Định hướng</h3><p class="text-secondary">{{ $info->vision }}</p>@endif @if(! $info?->mission)
-    <!-- <span class="demo-note">Nội dung giới thiệu mẫu — sửa trong Admin</span> -->
-    @endif</div><div class="col-lg-6">@if($info?->about_image)<img class="w-100 rounded-3 shadow-sm" style="max-height:370px;object-fit:cover" src="{{ asset('storage/'.$info->about_image) }}" alt="Giới thiệu Paneco">@else<div class="rounded-3 d-grid text-center p-5" style="min-height:280px;place-content:center;background:linear-gradient(135deg,#e8eef2,#c9d9e1);color:var(--navy)"><i class="bi bi-rulers display-3"></i><div class="mt-3 fw-semibold">Ảnh giới thiệu công ty<br><small class="fw-normal">Tải ảnh lên Admin</small></div></div>@endif</div></div>
-    @if($coreValues->isNotEmpty())<div class="row g-3 mt-4">@foreach($coreValues as $value)<div class="col-md-4"><div class="tile"><i class="bi {{ $value->icon ?: 'bi-check-circle' }} tile-icon"></i><h3 class="h6 fw-bold mt-3">{{ $value->title }}</h3><p class="text-secondary small mb-0">{{ $value->description }}</p></div></div>@endforeach</div>@endif</div></section>
-    <section class="section section-muted" id="services"><div class="container"><div class="text-center mb-5"><div class="eyebrow">Năng lực triển khai</div><h2 class="section-title">Dịch vụ của Paneco</h2><p class="section-lead mx-auto">Cập nhật phạm vi dịch vụ thực tế trong Admin trước khi công bố.</p></div><div class="row g-4">
-        @forelse($services as $service)<div class="col-md-6 col-lg-4"><article class="tile"><i class="bi {{ $service->icon ?: 'bi-vector-pen' }} tile-icon"></i><h3 class="h5 fw-bold mt-3">{{ $service->title }}</h3><p class="text-secondary mb-0">{{ $service->description }}</p></article></div>
-        @empty @foreach([['Bản vẽ Shop Drawing','Triển khai bản vẽ theo hồ sơ đầu vào của dự án.'],['Bản vẽ chi tiết gia công','Thể hiện chi tiết cấu kiện theo tài liệu thiết kế.'],['Hỗ trợ triển khai bản vẽ','Phối hợp theo phạm vi đã thống nhất với khách hàng.']] as [$title,$description])<div class="col-md-6 col-lg-4"><article class="tile"><i class="bi bi-vector-pen tile-icon"></i><h3 class="h5 fw-bold mt-3">{{ $title }}</h3><p class="text-secondary">{{ $description }}</p><span class="demo-note">Nội dung minh họa</span></article></div>@endforeach @endforelse
-    </div>@if($softwares->isNotEmpty())<div class="text-center mt-5"><h3 class="h5 fw-bold">Phần mềm và công cụ</h3>@foreach($softwares as $software)<span class="chip">{{ $software->name }} · {{ $software->category }}</span>@endforeach</div>@endif</div></section>
-    <section class="section" id="projects"><div class="container"><div class="text-center mb-5"><div class="eyebrow">Sản phẩm công việc</div><h2 class="section-title">Dự án tiêu biểu</h2><p class="section-lead mx-auto">Chỉ đăng dự án và hình ảnh Paneco được phép công bố.</p></div><div class="row g-4">
-        @forelse($projects as $project)<div class="col-md-6 col-lg-4"><article class="tile p-0">@if($project->thumbnail)<img class="w-100" style="height:210px;object-fit:cover" src="{{ asset('storage/'.$project->thumbnail) }}" alt="{{ $project->title }}" loading="lazy">@else<div class="d-grid" style="height:210px;place-items:center;background:#e8eef2;color:var(--blue);font-size:3rem"><i class="bi bi-buildings"></i></div>@endif<div class="card-copy"><span class="demo-note">{{ $project->category==='steel'?'Kết cấu thép':'BIM' }} · {{ $project->year }}</span><h3 class="h5 fw-bold mt-3">{{ $project->title }}</h3><p class="text-secondary">{{ $project->work_detail }}</p><p class="small text-secondary mb-0">{{ $project->description }}</p></div></article></div>
-        @empty @foreach([['Bản vẽ Shop Drawing','photo-1504307651254-35680f356dfd'],['Bản vẽ chi tiết gia công','photo-1581092921461-eab62e97a780'],['Triển khai hồ sơ kỹ thuật','photo-1581092160562-40aa08e78837']] as [$title,$image])<div class="col-md-6 col-lg-4"><article class="tile p-0"><img class="w-100" style="height:210px;object-fit:cover" src="https://images.unsplash.com/{{ $image }}?auto=format&fit=crop&w=900&q=80" alt="Hình minh họa {{ $title }}" loading="lazy"><div class="card-copy"><span class="demo-note">Dữ liệu và ảnh minh họa</span><h3 class="h5 fw-bold mt-3">{{ $title }}</h3><p class="text-secondary mb-0">Thay bằng dự án Paneco được phép công bố tại Admin.</p></div></article></div>@endforeach @endforelse
+    <section class="hero" id="home"><div class="container"><div class="hero-copy">
+        <div class="eyebrow">{{ $hero?->badge_text ?: 'PANECO VIỆT NAM · THÀNH LẬP 2018' }}</div>
+        <h1>{{ $hero?->title ?: $companyName }}</h1>
+        <p>{{ $hero?->description ?: 'Triển khai bản vẽ chi tiết kết cấu thép, kiểm tra kỹ thuật và hoàn thiện hồ sơ cho các công trình dân dụng và công nghiệp tại Việt Nam và Nhật Bản.' }}</p>
+        <div class="d-flex flex-wrap gap-2 mt-4"><a class="btn btn-main" href="#services">Lĩnh vực hoạt động <i class="bi bi-arrow-down-right ms-1"></i></a><a class="btn btn-ghost" href="#contact">Liên hệ Paneco</a></div>
     </div></div></section>
-    <section class="section section-muted" id="team">
-        <div class="container">
-            <div class="text-center mb-5">
-                <div class="eyebrow">Con người Paneco</div>
-                <h2 class="section-title">Đội ngũ nổi bật</h2>
-                <p class="section-lead mx-auto">Những kỹ sư và chuyên gia đang đồng hành cùng các dự án của Paneco.</p>
+    <section class="section about-section" id="about">
+    <div class="container">
+        <div class="about-shell">
+            <div class="about-copy">
+                <div class="eyebrow">Về Paneco</div>
+                <h2 class="section-title h2 mt-2 mb-3">{{ $companyName }}</h2>
+                <p class="about-lead">{{ $info?->mission ?: 'PANECO chuyên triển khai bản vẽ chi tiết kết cấu thép, kiểm tra kỹ thuật và hoàn thiện hồ sơ cho các công trình dân dụng, công nghiệp tại Việt Nam và Nhật Bản.' }}</p>
+                <p class="about-support">Chúng tôi đồng hành cùng khách hàng từ tài liệu thiết kế đến hồ sơ triển khai, chú trọng độ chính xác và chất lượng trong từng chi tiết.</p>
+                <details class="about-greeting"><summary><i class="bi bi-plus-circle me-2"></i>Đọc lời chào từ Paneco</summary><p>{{ $info?->greeting ?: 'PANECO Việt Nam được thành lập ngày 07/06/2018. Chúng tôi đồng hành cùng khách hàng trong việc triển khai bản vẽ kỹ thuật, đảm bảo độ chính xác và chất lượng trong từng dự án.' }}</p></details>
             </div>
-            @if($employees->isNotEmpty())
-                <div class="team-grid">
-                    @foreach($employees as $employee)
-                        <article class="person-card">
-                            @if($employee->photo)
-                                <img class="person-photo" src="{{ asset('storage/'.$employee->photo) }}" alt="Ảnh {{ $employee->full_name }}" loading="lazy">
-                            @else
-                                <div class="person-avatar">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($employee->full_name, 0, 1)) }}</div>
-                            @endif
-                            <div class="card-copy">
-                                <h3 class="h6 fw-bold mb-1">{{ $employee->full_name }}</h3>
-                                <p class="small fw-semibold mb-1" style="color:var(--blue)">{{ $employee->position }}</p>
-                                @if($employee->department)
-                                    <p class="small text-secondary mb-2">{{ $employee->department }}</p>
-                                @endif
-                                @if($employee->bio)
-                                    <p class="small text-secondary mb-0">{{ $employee->bio }}</p>
-                                @endif
-                            </div>
-                        </article>
-                    @endforeach
+            <div class="about-principles">
+                <span class="about-watermark" aria-hidden="true">P</span>
+                <div class="about-principles-content"><div class="about-side-label">Cách chúng tôi làm việc</div><h3>Cam kết trong từng dự án</h3>
+                    @forelse($heroHighlights as $index => $item)
+                        <div class="principle-row"><span class="principle-number">0{{ $index + 1 }}</span><div><strong>{{ $item->title }}</strong><p>{{ $item->subtitle }}</p></div></div>
+                    @empty
+                        <div class="principle-row"><span class="principle-number">01</span><div><strong>Chính xác</strong><p>Kiểm tra kỹ lưỡng bản vẽ và thông số kỹ thuật.</p></div></div>
+                        <div class="principle-row"><span class="principle-number">02</span><div><strong>Trung thực</strong><p>Minh bạch trong quy trình kỹ thuật và hợp tác.</p></div></div>
+                        <div class="principle-row"><span class="principle-number">03</span><div><strong>Đúng thời hạn</strong><p>Tôn trọng tiến độ và cam kết trong từng dự án.</p></div></div>
+                    @endforelse
                 </div>
-            @else
-                <div class="rounded-3 border bg-white p-4 text-center text-secondary">Chưa có thành viên nổi bật được chọn. Hãy bật lựa chọn này trong Admin.</div>
-            @endif
-            <div class="text-center mt-4"><a class="button-amber" href="{{ route('team') }}">Xem tất cả 23 thành viên <i class="bi bi-arrow-right ms-1"></i></a></div>
+            </div>
         </div>
-    </section>
-    @if($recruitments->isNotEmpty() || $news->isNotEmpty())<section class="section" id="news"><div class="container"><div class="row g-5"><div class="col-lg-6"><div class="eyebrow">Cơ hội nghề nghiệp</div><h2 class="section-title mb-4">Tuyển dụng</h2>@forelse($recruitments as $job)<article class="tile mb-3"><span class="badge text-bg-success">Đang tuyển</span><h3 class="h5 fw-bold mt-3">{{ $job->title }}</h3><p class="text-secondary">{{ $job->location }} @if($job->quantity)· {{ $job->quantity }} vị trí@endif</p><p class="mb-0">{{ $job->description }}</p></article>@empty<p>Hiện chưa có vị trí tuyển dụng.</p>@endforelse</div><div class="col-lg-6"><div class="eyebrow">Cập nhật</div><h2 class="section-title mb-4">Tin tức</h2>@forelse($news as $article)<article class="tile mb-3"><small class="text-secondary">{{ $article->published_at?->format('d/m/Y') }}</small><h3 class="h5 fw-bold mt-2">{{ $article->title }}</h3><p class="mb-0 text-secondary">{{ $article->summary }}</p></article>@empty<p>Chưa có bài viết.</p>@endforelse</div></div></div></section>@endif
-    @if($partners->isNotEmpty())<section class="section section-muted"><div class="container text-center"><div class="eyebrow">Kết nối</div><h2 class="section-title mb-4">Khách hàng và đối tác</h2><div class="d-flex justify-content-center flex-wrap gap-4">@foreach($partners as $partner)<div class="p-3 bg-white rounded-3 border">@if($partner->logo)<img src="{{ asset('storage/'.$partner->logo) }}" alt="{{ $partner->name }}" style="max-width:150px;max-height:70px;object-fit:contain">@else<strong>{{ $partner->name }}</strong>@endif</div>@endforeach</div></div></section>@endif
-    @if($gallery->isNotEmpty())<section class="section" id="gallery"><div class="container text-center"><div class="eyebrow">Hình ảnh</div><h2 class="section-title mb-4">Thư viện hình ảnh</h2><div class="row g-3">@foreach($gallery as $image)<div class="col-6 col-md-4 col-lg-3"><img src="{{ asset('storage/'.$image) }}" alt="Hình ảnh Paneco" class="w-100 rounded-3" style="height:190px;object-fit:cover" loading="lazy"></div>@endforeach</div></div></section>@endif
-    <section class="section contact-band" id="contact"><div class="container"><div class="row g-5"><div class="col-lg-5"><div class="eyebrow">Kết nối với Paneco</div><h2 class="section-title">Liên hệ</h2><p class="text-white-50">Gửi thông tin để Paneco liên hệ lại.</p>
-        @if($info?->phone)<p class="contact-value"><i class="bi bi-telephone me-2 text-warning"></i><a href="tel:{{ $info->phone }}">{{ $info->phone }}</a></p>@endif @if($info?->phone_2)<p><a href="tel:{{ $info->phone_2 }}">{{ $info->phone_2 }}</a></p>@endif @if($info?->email)<p class="contact-value"><i class="bi bi-envelope me-2 text-warning"></i><a href="mailto:{{ $info->email }}">{{ $info->email }}</a></p>@endif @if($info?->zalo_link)<p><a class="text-white" href="{{ $info->zalo_link }}" rel="noopener">Zalo Paneco</a></p>@endif @foreach($offices as $office)<div class="mt-3"><strong>{{ $office->name }}</strong><div class="text-white-50">{{ $office->address }}</div></div>@endforeach
-    </div><div class="col-lg-7"><form method="POST" action="{{ route('contact.store') }}" class="rounded-3 bg-white p-4 text-dark">@csrf @if(session('contact_success'))<div class="alert alert-success">{{ session('contact_success') }}</div>@endif @if($errors->any())<div class="alert alert-danger">Vui lòng kiểm tra lại thông tin.</div>@endif
-        <div class="row g-3"><div class="col-md-6"><label class="form-label" for="full_name">Họ tên *</label><input class="form-control" id="full_name" name="full_name" value="{{ old('full_name') }}" required maxlength="255">@error('full_name')<small class="text-danger">{{ $message }}</small>@enderror</div><div class="col-md-6"><label class="form-label" for="phone">Điện thoại *</label><input class="form-control" id="phone" name="phone" value="{{ old('phone') }}" required maxlength="50">@error('phone')<small class="text-danger">{{ $message }}</small>@enderror</div><div class="col-md-6"><label class="form-label" for="email">Email</label><input class="form-control" id="email" type="email" name="email" value="{{ old('email') }}" maxlength="255"></div><div class="col-md-6"><label class="form-label" for="purpose">Mục đích liên hệ</label><select class="form-select" id="purpose" name="purpose"><option value="">Chọn nội dung</option><option>Tư vấn dịch vụ</option><option>Hợp tác</option><option>Ứng tuyển</option><option>Khác</option></select></div><div class="col-12"><label class="form-label" for="message">Nội dung *</label><textarea class="form-control" id="message" name="message" rows="4" required maxlength="5000">{{ old('message') }}</textarea>@error('message')<small class="text-danger">{{ $message }}</small>@enderror</div><div class="d-none"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div><div class="col-12"><button class="button-amber" type="submit">Gửi yêu cầu</button></div></div>
-    </form></div></div></div></section>
+    </div>
+</section>
+
+    <section class="section section-soft" id="services"><div class="container"><div class="mb-4"><div class="eyebrow">Năng lực chuyên môn</div><h2 class="section-title h2 mt-2">Lĩnh vực hoạt động</h2><p class="section-subtitle">Các dịch vụ theo thông tin giới thiệu của PANECO Việt Nam.</p></div><div class="row g-3">
+        @forelse($services as $service)<div class="col-md-6 col-lg-4"><article class="service-card"><span class="service-icon"><i class="bi {{ $service->icon ?: 'bi-rulers' }}"></i></span><h3>{{ $service->title }}</h3><p>{{ $service->description }}</p></article></div>
+        @empty
+            @foreach([['Tạo bản vẽ kết cấu thép','Triển khai bản vẽ chi tiết, Shop Drawing và hồ sơ kỹ thuật kết cấu thép.','bi-rulers'],['Thiết kế và thi công vật liệu xây dựng bằng thép','Hỗ trợ triển khai các hạng mục và hồ sơ kỹ thuật liên quan đến kết cấu thép.','bi-buildings'],['Dịch vụ hỗ trợ thiết kế kiến trúc','Phối hợp hồ sơ kiến trúc và kỹ thuật cho công trình.','bi-pencil-ruler']] as [$title,$description,$icon])<div class="col-md-6 col-lg-4"><article class="service-card"><span class="service-icon"><i class="bi {{ $icon }}"></i></span><h3>{{ $title }}</h3><p>{{ $description }}</p></article></div>@endforeach
+        @endforelse
+    </div>
+    @if($softwares->isNotEmpty())<div class="mt-5"><h3 class="section-title h5 mb-2">Phần mềm đang sử dụng</h3><div>@foreach($softwares as $software)<span class="software-chip"><i class="bi bi-pc-display-horizontal"></i>{{ $software->name }} <span class="text-secondary">· {{ $software->category }}</span></span>@endforeach</div></div>
+    @else<div class="mt-5"><h3 class="section-title h5 mb-2">Phần mềm đang sử dụng</h3><div>@foreach(['S/F REAL4','Autodesk Revit','Tekla Structures','Jisshihoushi','FUTURE','AutoCAD'] as $software)<span class="software-chip"><i class="bi bi-pc-display-horizontal"></i>{{ $software }}</span>@endforeach</div></div>@endif
+    </div></section>
+
+    <section class="section" id="projects"><div class="container"><div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4"><div><div class="eyebrow">Kinh nghiệm thực hiện</div><h2 class="section-title h2 mt-2 mb-1">Một số đơn hàng đã hoàn thành</h2><p class="section-subtitle mb-0">Danh sách dự án theo tài liệu giới thiệu Paneco (năm 2018).</p></div><span class="badge rounded-pill text-bg-light border px-3 py-2">Kết cấu thép · 2018</span></div><div class="row g-2">
+        @forelse($projects as $project)<div class="col-md-6"><article class="project-row"><h3>{{ $project->title }}</h3><div class="project-meta">{{ $project->year }} <span class="mx-1">·</span> <span class="project-scale">{{ $project->scale_value ? number_format($project->scale_value, 0, ',', '.') . ' ' . ($project->scale_unit === 'tan' ? 'tấn' : $project->scale_unit) : 'Kết cấu thép' }}</span></div></article></div>
+        @empty
+            @foreach([['Dự án W',700],['Dự án điện tử',700],['PALTAR RDC',2800],['AP5 xây dựng mới',1000],['LEXUS SHIBUYA',1500],['Hội phúc lợi SANKURO',550],['Cánh tốc hành',378],['Nhà máy đốt rác Hikarigaoka',575]] as [$title,$weight])<div class="col-md-6"><article class="project-row"><h3>{{ $title }}</h3><div class="project-meta">2018 <span class="mx-1">·</span> <span class="project-scale">{{ number_format($weight, 0, ',', '.') }} tấn</span></div></article></div>@endforeach
+        @endforelse
+    </div></div></section>
+
+    @if($partners->isNotEmpty())<section class="section section-soft"><div class="container"><div class="eyebrow">Đồng hành cùng Paneco</div><h2 class="section-title h2 mt-2 mb-4">Khách hàng và đối tác</h2><div class="d-flex flex-wrap align-items-center gap-3">@foreach($partners as $partner)<div class="rounded-3 border bg-white px-4 py-3">@if($partner->logo)<img src="{{ asset('storage/'.$partner->logo) }}" alt="{{ $partner->name }}" style="max-width:150px;max-height:60px;object-fit:contain" loading="lazy">@else<strong>{{ $partner->name }}</strong>@endif</div>@endforeach</div></div></section>@endif
+    <section class="section section-soft" id="team"><div class="container"><div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4"><div><div class="eyebrow">Con người Paneco</div><h2 class="section-title h2 mt-2 mb-1">Đội ngũ kỹ thuật</h2><p class="section-subtitle mb-0">Kỹ sư có kinh nghiệm, am hiểu tiêu chuẩn kỹ thuật Nhật Bản và chú trọng chất lượng trong từng bản vẽ.</p><span class="small text-secondary">Danh sách nhân sự hiện là dữ liệu minh họa.</span></div><a class="btn btn-outline-primary" href="{{ route('team') }}">Thông tin nhân sự <i class="bi bi-arrow-right ms-1"></i></a></div>
+        @if($employees->isNotEmpty())<div class="people-list mt-4">@foreach($employees->where('is_visible', true)->take(4) as $employee)@php($initials = collect(preg_split('/\s+/', trim($employee->full_name)))->filter()->take(2)->map(fn ($word) => mb_substr($word, 0, 1))->implode(''))<article class="person">@if($employee->photo)<img class="person-photo" src="{{ asset('storage/'.$employee->photo) }}" alt="Ảnh minh họa {{ $employee->full_name }}" loading="lazy">@else<span class="person-initial">{{ mb_strtoupper($initials) }}</span>@endif<div><h3>{{ $employee->full_name }}</h3><p>{{ $employee->position }}</p></div></article>@endforeach</div>
+        @else<div class="panel mt-4"><p class="mb-0 text-secondary">PANECO quy tụ đội ngũ kỹ sư và chuyên gia triển khai bản vẽ kết cấu thép, kiểm tra kỹ thuật và hoàn thiện hồ sơ dự án. Danh sách cá nhân sẽ được cập nhật khi có thông tin được công ty xác nhận.</p></div>@endif
+    </div></section>
+
+    @if($news->isNotEmpty() || $recruitments->isNotEmpty())<section class="section"><div class="container"><div class="row g-4">@if($recruitments->isNotEmpty())<div class="col-lg-6"><div class="eyebrow">Cơ hội nghề nghiệp</div><h2 class="section-title h3 mt-2">Tuyển dụng</h2>@foreach($recruitments as $job)<article class="project-row mb-2"><h3>{{ $job->title }}</h3><span class="project-meta">{{ $job->location }}</span></article>@endforeach</div>@endif @if($news->isNotEmpty())<div class="col-lg-6"><div class="eyebrow">Cập nhật</div><h2 class="section-title h3 mt-2">Tin tức</h2>@foreach($news as $article)<article class="project-row mb-2"><div><h3>{{ $article->title }}</h3><span class="project-meta">{{ $article->published_at?->format('d/m/Y') }}</span></div></article>@endforeach</div>@endif</div></div></section>@endif
+    @if($gallery->isNotEmpty())<section class="section section-soft"><div class="container"><div class="eyebrow">Hình ảnh</div><h2 class="section-title h2 mt-2 mb-4">Thư viện công trình</h2><div class="row g-3">@foreach($gallery as $image)<div class="col-6 col-md-4 col-lg-3"><img class="w-100 rounded-3" style="height:190px;object-fit:cover" src="{{ asset('storage/'.$image) }}" alt="Hình ảnh hoạt động Paneco" loading="lazy"></div>@endforeach</div></div></section>@endif
+
+    <section class="section" id="contact"><div class="container"><div class="mb-4"><div class="eyebrow">Kết nối với Paneco</div><h2 class="section-title h2 mt-2">Thông tin liên hệ</h2></div><div class="row g-4 align-items-stretch">
+        <div class="col-lg-5"><div class="contact-card contact-info"><h3 class="section-title h5 mb-3">{{ $companyName }}</h3><p class="text-secondary">{{ $info?->name_en ?: 'Paneco Viet Nam Company Limited' }}</p>
+            <div class="contact-line"><i class="bi bi-telephone-fill"></i><div><small class="d-block text-secondary">Điện thoại / Zalo</small><a class="fw-bold text-decoration-none" href="tel:{{ preg_replace('/[^0-9+]/', '', $info?->phone ?: '+84-936 270 853') }}">{{ $info?->phone ?: '+84-936 270 853' }}</a>@if($info?->phone_2)<span class="mx-2 text-secondary">·</span><a class="fw-bold text-decoration-none" href="tel:{{ preg_replace('/\D+/', '', $info->phone_2) }}">{{ $info->phone_2 }}</a>@else <span class="mx-2 text-secondary">·</span><a class="fw-bold text-decoration-none" href="tel:0359122161">0359 122 161</a>@endif</div></div>
+            @if($info?->zalo_link)<a class="btn btn-outline-primary btn-sm rounded-pill mb-3" href="{{ $info->zalo_link }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-chat-dots-fill me-1"></i>Nhắn Zalo</a>@endif
+            <hr><h4 class="section-title h6 mb-3">Văn phòng</h4>
+            @if($offices->isNotEmpty())@foreach($offices as $office)<div class="contact-line"><i class="bi bi-geo-alt-fill"></i><div><strong class="d-block">{{ $office->name }}</strong><span class="small text-secondary">{{ $office->address }}</span><br><a class="small text-decoration-none" href="https://www.google.com/maps/search/?api=1&query={{ urlencode($office->address) }}" target="_blank" rel="noopener noreferrer">Xem bản đồ</a></div></div>@endforeach
+            @else<div class="contact-line"><i class="bi bi-geo-alt-fill"></i><div><strong class="d-block">Trụ sở TP. Hồ Chí Minh</strong><span class="small text-secondary">231-233 Lê Thánh Tôn, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh</span></div></div><div class="contact-line"><i class="bi bi-geo-alt-fill"></i><div><strong class="d-block">Chi nhánh Phan Rang</strong><span class="small text-secondary">16 Nguyễn Thị Minh Khai, Phường Đô Vinh, TP. Phan Rang - Tháp Chàm, Tỉnh Ninh Thuận</span></div></div>@endif
+        </div></div>
+        <div class="col-lg-7"><div class="contact-card h-100"><div class="d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom p-3"><div><h3 class="section-title h6 mb-1">Bản đồ trụ sở</h3><span class="small text-secondary">{{ $offices->first()?->address ?: '231-233 Lê Thánh Tôn, Quận 1, TP. Hồ Chí Minh' }}</span></div><a class="btn btn-sm btn-outline-primary" href="https://www.google.com/maps/search/?api=1&query={{ urlencode($offices->first()?->address ?: '231-233 Lê Thánh Tôn, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh') }}" target="_blank" rel="noopener noreferrer">Chỉ đường <i class="bi bi-arrow-up-right ms-1"></i></a></div><iframe class="map-frame" title="Bản đồ văn phòng Paneco" src="https://maps.google.com/maps?q={{ urlencode($offices->first()?->address ?: '231-233 Lê Thánh Tôn, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh') }}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div>
+    </div></div></section>
 </main>
-<footer><div class="container d-flex flex-wrap justify-content-between gap-2"><span>© {{ now()->year }} {{ $info?->name_vi ?: 'Paneco' }}</span><a href="#home">Về đầu trang ↑</a></div></footer>
+<footer class="site-footer" id="company-overview">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <a class="footer-brand" href="#home"><span class="brand-mark"><i class="bi bi-buildings"></i></span><span>PANECO</span></a>
+                <h2 class="h5 fw-bold mt-4 mb-2">{{ $companyName }}</h2>
+                <p class="footer-copy">{{ $info?->slogan ?: 'Triển khai bản vẽ kỹ thuật kết cấu thép tại Việt Nam và Nhật Bản.' }}</p>
+                <a class="footer-phone" href="tel:{{ preg_replace('/[^0-9+]/', '', $info?->phone ?: '+84-936 270 853') }}"><i class="bi bi-telephone-fill me-2"></i>{{ $info?->phone ?: '+84-936 270 853' }}</a>
+            </div>
+            <div class="col-lg-8">
+                <div class="eyebrow">Tổng quan doanh nghiệp</div>
+                <h2 class="h4 fw-bold mt-2 mb-4">Thông tin công ty</h2>
+                <dl class="footer-facts">
+                    <div><dt>Tên tiếng Anh</dt><dd>{{ $info?->name_en ?: 'Paneco Viet Nam Company Limited' }}</dd></div>
+                    <div><dt>Ngày thành lập</dt><dd>{{ $info?->founded_date?->format('d/m/Y') ?: '07/06/2018' }}</dd></div>
+                    <div><dt>Mã số doanh nghiệp</dt><dd>{{ $info?->tax_code ?: '4201796727' }}</dd></div>
+                    <div><dt>Vốn điều lệ</dt><dd>{{ $info?->charter_capital ?: '1.000.000.000 VND' }}</dd></div>
+                    <div><dt>Người đại diện</dt><dd>{{ $info?->legal_representative ?: 'Trương Đức Kiệt' }}</dd></div>
+                </dl>
+            </div>
+        </div>
+        <div class="footer-bottom"><span>© {{ now()->year }} {{ $companyName }}</span><a href="#home">Về đầu trang ↑</a></div>
+    </div>
+</footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body></html>
+</body>
+</html>

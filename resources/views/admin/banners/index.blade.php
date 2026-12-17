@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.simple-admin')
 
 @section('title', 'Quản lý Banner trang chủ')
 

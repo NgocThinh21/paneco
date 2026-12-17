@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(PanecoContentSeeder::class);
         $name = config('admin.name');
         $email = config('admin.email');
         $password = config('admin.password');
