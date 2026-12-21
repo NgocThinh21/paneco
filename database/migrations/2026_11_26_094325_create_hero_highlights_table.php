@@ -11,6 +11,10 @@ return new class extends Migration
      */
    public function up(): void
 {
+        if (Schema::hasTable('hero_highlights')) {
+            return;
+        }
+
     Schema::create('hero_highlights', function (Blueprint $table) {
         $table->id();
         $table->string('icon'); // VD: bi bi-building-check
@@ -27,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('hero_highlights');
+        // This migration may adopt an existing production table; preserve its data.
     }
 };
