@@ -11,6 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Railway may already contain this table from an earlier/manual schema setup.
+        // Keep its rows and let Laravel record the migration as completed.
+        if (Schema::hasTable('services')) {
+            return;
+        }
+
         Schema::create('services', function (Blueprint $table) {
             $table->id();
             $table->string('title');
@@ -26,6 +32,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('services');
+        // This migration can adopt a pre-existing table, so rolling it back must
+        // not delete service data that may have existed before the migration ran.
     }
 };

@@ -1,2 +1,14 @@
 *
 !.gitignore
+
+!banners/
+banners/*
+!banners/paneco-building.jpg
+
+!employees/
+employees/*
+!employees/sample-01.jpg
+!employees/sample-02.jpg
+!employees/sample-03.jpg
+!employees/sample-04.jpg
+!employees/sample-05.jpg
